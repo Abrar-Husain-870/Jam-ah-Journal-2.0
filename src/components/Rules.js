@@ -30,6 +30,8 @@ const Rules = () => {
     setExpandedSection(expandedSection === section ? null : section);
   };
 
+  const activeDesktopSection = expandedSection || 'scoring';
+
   const SectionCard = ({ id, title, icon: Icon, children, isExpanded }) => {
     const panelId = `rules-section-${id}-panel`;
     const headingId = `rules-section-${id}-heading`;
@@ -112,30 +114,7 @@ const Rules = () => {
     </div>
   );
 
-  return (
-    <div className="w-full space-y-6 sm:space-y-8">
-      <div className="max-w-3xl mx-auto">
-        <div className="rounded-jj-xl bg-jj-surface dark:bg-jj-surface-dark-2 ring-1 ring-black/[0.045] dark:ring-white/[0.08] shadow-jj dark:shadow-jj-dark px-5 sm:px-8 py-7 sm:py-9 text-center">
-          <div className="inline-flex items-center justify-center w-14 h-14 sm:w-16 sm:h-16 rounded-jj-lg bg-teal-50 dark:bg-teal-950/35 ring-1 ring-teal-900/10 dark:ring-teal-700/25 mb-4">
-            <BookOpen className="w-7 h-7 sm:w-8 sm:h-8 text-jj-accent dark:text-teal-300" strokeWidth={1.75} />
-          </div>
-          <p className="jj-eyebrow">Guide</p>
-          <h1 className="text-2xl sm:text-3xl font-semibold tracking-[-0.02em] text-jj-ink dark:text-stone-50 mt-2 text-balance">
-            Rules &amp; reference
-          </h1>
-          <p className="text-sm sm:text-[0.9375rem] text-jj-muted dark:text-stone-400 mt-3 max-w-lg mx-auto leading-relaxed text-pretty">
-            How Jamā&apos;ah Journal scores days, metrics, and settings—plain language, same logic the app uses.
-          </p>
-        </div>
-
-        <div className="space-y-6 sm:space-y-7 mt-6 sm:mt-8">
-          {/* Prayer Scoring System */}
-          <SectionCard
-            id="scoring"
-            title="Prayer Scoring System"
-            icon={Calculator}
-            isExpanded={expandedSection === 'scoring'}
-          >
+  const renderScoringContent = () => (
             <div className="space-y-4">
               <p className="text-jj-ink/90 dark:text-stone-300">
                 Jamā&apos;ah Journal uses a point-based system to track your prayer consistency. 
@@ -186,16 +165,10 @@ const Rules = () => {
                 </div>
               </div>
             </div>
-          </SectionCard>
+  );
 
-          {/* Metrics Explained */}
-          <SectionCard
-            id="metrics"
-            title="Metrics & Formulas"
-            icon={Target}
-            isExpanded={expandedSection === 'metrics'}
-          >
-            <div className="space-y-6">
+  const renderMetricsContent = () => (
+            <div className="space-y-6 lg:space-y-0 lg:grid lg:grid-cols-2 lg:gap-4">
               <FormulaBox
                 title="Average Score"
                 formula="Total Score ÷ Days Actually Tracked"
@@ -227,26 +200,22 @@ const Rules = () => {
               />
 
               <FormulaBox
-                title="Composite Score (Leaderboard & Progress)"
-                formula="(Average × 45%) + (Consistency × 20%) + (Streak × 10%) + (Special × 10%) + (Days Tracked × 15%)"
-                example="Special = Masjid% (Standard Mode) OR Surah Al‑Kahf Consistency (Home Mode; falls back to Consistency if no Fridays in the period). Days Tracked uses a timeframe-aware cap: week 7, last 30 days 30, month = days in month, year 60, all time 60."
-              />
-
-              <FormulaBox
                 title="Days Tracked (15%)"
                 formula="min(Total Days Tracked ÷ Cap, 1) × 100"
                 example="Cap depends on the selected period: Week 7, Last 30 Days 30, Month = days in that month, Year 60, All Time 60"
               />
-            </div>
-          </SectionCard>
 
-          {/* App Settings Guide */}
-          <SectionCard
-            id="settings"
-            title="Settings & Toggles Guide"
-            icon={Settings}
-            isExpanded={expandedSection === 'settings'}
-          >
+              <div className="lg:col-span-2">
+                <FormulaBox
+                  title="Composite Score (Leaderboard & Progress)"
+                  formula="(Average × 45%) + (Consistency × 20%) + (Streak × 10%) + (Special × 10%) + (Days Tracked × 15%)"
+                  example="Special = Masjid% (Standard Mode) OR Surah Al‑Kahf Consistency (Home Mode; falls back to Consistency if no Fridays in the period). Days Tracked uses a timeframe-aware cap: week 7, last 30 days 30, month = days in month, year 60, all time 60."
+                />
+              </div>
+            </div>
+  );
+
+  const renderSettingsContent = () => (
             <div className="space-y-6">
               <div className="space-y-4">
                 <div className="rounded-jj-lg p-4 border border-jj-border/80 dark:border-white/[0.08] bg-jj-surface dark:bg-jj-elevated-dark">
@@ -338,15 +307,9 @@ const Rules = () => {
                 </div>
               </div>
             </div>
-          </SectionCard>
+  );
 
-          {/* How to Use the App */}
-          <SectionCard
-            id="guide"
-            title="How to use the app"
-            icon={BookOpen}
-            isExpanded={expandedSection === 'guide'}
-          >
+  const renderGuideContent = () => (
             <div className="space-y-6">
               <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                 <div className="space-y-4">
@@ -422,15 +385,9 @@ const Rules = () => {
                 </div>
               </div>
             </div>
-          </SectionCard>
+  );
 
-          {/* Leaderboard System */}
-          <SectionCard
-            id="leaderboard"
-            title="Leaderboard System"
-            icon={Award}
-            isExpanded={expandedSection === 'leaderboard'}
-          >
+  const renderLeaderboardContent = () => (
             <div className="space-y-4">
               <p className="text-jj-ink/90 dark:text-stone-300">
                 The leaderboard ensures fair competition by separating users based on their prayer modes and calculating composite scores.
@@ -469,15 +426,9 @@ const Rules = () => {
                 </div>
               </div>
             </div>
-          </SectionCard>
-          
-          {/* Contact Us */}
-          <SectionCard
-            id="contact"
-            title="Contact Us"
-            icon={Mail}
-            isExpanded={expandedSection === 'contact'}
-          >
+  );
+
+  const renderContactContent = () => (
             <div className="space-y-6">
               <p className="text-jj-ink/90 dark:text-stone-300">
                 Have questions, feedback, or need assistance? Reach out to the developer.
@@ -529,7 +480,92 @@ const Rules = () => {
                 </p>
               </div>
             </div>
-          </SectionCard>
+  );
+
+  const sections = [
+    { id: 'scoring', title: 'Prayer Scoring System', icon: Calculator, render: renderScoringContent },
+    { id: 'metrics', title: 'Metrics & Formulas', icon: Target, render: renderMetricsContent },
+    { id: 'settings', title: 'Settings & Toggles Guide', icon: Settings, render: renderSettingsContent },
+    { id: 'guide', title: 'How to use the app', icon: BookOpen, render: renderGuideContent },
+    { id: 'leaderboard', title: 'Leaderboard System', icon: Award, render: renderLeaderboardContent },
+    { id: 'contact', title: 'Contact Us', icon: Mail, render: renderContactContent },
+  ];
+
+  const currentDesktopSection = sections.find((s) => s.id === activeDesktopSection) || sections[0];
+  const CurrentDesktopIcon = currentDesktopSection.icon;
+
+  return (
+    <div className="w-full space-y-6 sm:space-y-8 lg:space-y-6">
+      <div className="max-w-3xl lg:max-w-none mx-auto">
+        <div className="rounded-jj-xl bg-jj-surface dark:bg-jj-surface-dark-2 ring-1 ring-black/[0.045] dark:ring-white/[0.08] shadow-jj dark:shadow-jj-dark px-5 sm:px-8 py-7 sm:py-9 lg:py-5 text-center lg:flex lg:items-center lg:justify-between lg:text-left lg:gap-6">
+          <div className="lg:flex lg:items-center lg:gap-4">
+            <div className="inline-flex items-center justify-center w-14 h-14 sm:w-16 sm:h-16 lg:w-12 lg:h-12 rounded-jj-lg bg-teal-50 dark:bg-teal-950/35 ring-1 ring-teal-900/10 dark:ring-teal-700/25 mb-4 lg:mb-0 shrink-0">
+              <BookOpen className="w-7 h-7 sm:w-8 sm:h-8 lg:w-6 lg:h-6 text-jj-accent dark:text-teal-300" strokeWidth={1.75} />
+            </div>
+            <div>
+              <p className="jj-eyebrow">Guide</p>
+              <h1 className="text-2xl sm:text-3xl lg:text-2xl font-semibold tracking-[-0.02em] text-jj-ink dark:text-stone-50 mt-2 lg:mt-0.5 text-balance">
+                Rules &amp; reference
+              </h1>
+              <p className="text-sm sm:text-[0.9375rem] lg:text-sm text-jj-muted dark:text-stone-400 mt-3 lg:mt-1 max-w-lg mx-auto lg:mx-0 leading-relaxed text-pretty">
+                How Jamā&apos;ah Journal scores days, metrics, and settings—plain language, same logic the app uses.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        {/* Mobile / Tablet: original vertical accordion */}
+        <div className="lg:hidden space-y-6 sm:space-y-7 mt-6 sm:mt-8">
+          {sections.map(({ id, title, icon, render }) => (
+            <SectionCard
+              key={id}
+              id={id}
+              title={title}
+              icon={icon}
+              isExpanded={expandedSection === id}
+            >
+              {render()}
+            </SectionCard>
+          ))}
+        </div>
+
+        {/* Desktop: sidebar navigation + full-width content pane */}
+        <div className="hidden lg:grid lg:grid-cols-12 lg:gap-6 lg:items-start mt-6">
+          <aside className="lg:col-span-4 lg:sticky lg:top-24 rounded-jj-xl bg-jj-surface dark:bg-jj-surface-dark-2 ring-1 ring-black/[0.045] dark:ring-white/[0.08] shadow-jj-card dark:shadow-jj-card-dark p-2.5 space-y-1">
+            {sections.map(({ id, title, icon: Icon }) => {
+              const active = activeDesktopSection === id;
+              return (
+                <button
+                  key={id}
+                  type="button"
+                  onClick={() => setExpandedSection(id)}
+                  className={`w-full flex items-center justify-between gap-3 px-3.5 py-3 rounded-jj-lg text-left text-sm font-semibold transition-all duration-jj ${
+                    active
+                      ? 'bg-jj-accent/10 dark:bg-teal-400/12 text-jj-accent dark:text-teal-300 ring-1 ring-jj-accent/20 dark:ring-teal-400/20'
+                      : 'text-jj-muted dark:text-stone-400 hover:bg-jj-mist/60 dark:hover:bg-white/[0.04] hover:text-jj-ink dark:hover:text-stone-100'
+                  }`}
+                >
+                  <span className="flex items-center gap-3 min-w-0">
+                    <Icon className="w-4 h-4 shrink-0" strokeWidth={1.85} />
+                    <span className="truncate">{title}</span>
+                  </span>
+                  <ChevronRight className={`w-4 h-4 shrink-0 transition-transform ${active ? 'opacity-100' : 'opacity-40'}`} />
+                </button>
+              );
+            })}
+          </aside>
+
+          <section className="lg:col-span-8 rounded-jj-xl bg-jj-surface dark:bg-jj-surface-dark-2 ring-1 ring-black/[0.045] dark:ring-white/[0.08] shadow-jj-card dark:shadow-jj-card-dark overflow-hidden">
+            <div className="px-6 py-4 bg-jj-mist/40 dark:bg-white/[0.03] border-b border-black/[0.04] dark:border-white/[0.06] flex items-center gap-3">
+              <CurrentDesktopIcon className="w-5 h-5 text-jj-accent dark:text-teal-300 shrink-0" strokeWidth={1.75} />
+              <h2 className="text-lg font-semibold tracking-tight text-jj-ink dark:text-stone-100">
+                {currentDesktopSection.title}
+              </h2>
+            </div>
+            <div className="p-6">
+              {currentDesktopSection.render()}
+            </div>
+          </section>
         </div>
 
         {/* Footer */}

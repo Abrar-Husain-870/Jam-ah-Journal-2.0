@@ -276,12 +276,35 @@ const HeatMapComponent = React.memo(({ data, isDark }) => {
 
   // Generate calendar grid
   const generateCalendarGrid = () => {
-    if (filteredData.length === 0) return [];
-
+    const now = new Date();
     const sortedData = [...filteredData].sort((a, b) => new Date(a.date) - new Date(b.date));
-    const startDate = new Date(sortedData[0].date);
-    const endDate = new Date(sortedData[sortedData.length - 1].date);
-    
+    let startDate;
+    let endDate;
+
+    if (timePeriod === 'all' && sortedData.length > 0) {
+      startDate = new Date(sortedData[0].date);
+      endDate = new Date(sortedData[sortedData.length - 1].date);
+    } else {
+      endDate = new Date(now);
+      startDate = new Date(now);
+      switch (timePeriod) {
+        case '1month':
+          startDate.setMonth(now.getMonth() - 1);
+          break;
+        case '3months':
+          startDate.setMonth(now.getMonth() - 3);
+          break;
+        case '6months':
+          startDate.setMonth(now.getMonth() - 6);
+          break;
+        case '1year':
+          startDate.setFullYear(now.getFullYear() - 1);
+          break;
+        default:
+          startDate.setMonth(now.getMonth() - 3);
+      }
+    }
+
     const grid = [];
     const currentDate = new Date(startDate);
     
@@ -353,11 +376,12 @@ const HeatMapComponent = React.memo(({ data, isDark }) => {
         </div>
       </div>
       
-      <div className="inline-block">
+      <div className="w-full overflow-x-auto pb-1">
+      <div className="w-full min-w-max lg:min-w-0">
         {/* Month labels */}
-        <div className="flex items-center mb-6">
-          <div className="w-12"></div>
-          <div className="flex relative w-full h-4">
+        <div className="flex items-center mb-2">
+          <div className="w-10 shrink-0"></div>
+          <div className="flex relative flex-1 h-4">
             {weeks.map((week, weekIndex) => {
               const date = week[0].date;
               const isFirstWeekOfMonth = weekIndex === 0 || 
@@ -376,7 +400,7 @@ const HeatMapComponent = React.memo(({ data, isDark }) => {
                   <div 
                     key={weekIndex} 
                     className="absolute text-[10px] font-medium text-gray-400 dark:text-gray-500 whitespace-nowrap"
-                    style={{ left: `${weekIndex * 16}px` }}
+                    style={{ left: `${(weekIndex / Math.max(1, weeks.length)) * 100}%` }}
                   >
                     {date.toLocaleDateString('en', { month: 'short', year: weekIndex === 0 || date.getMonth() === 0 ? 'numeric' : undefined })}
                   </div>
@@ -388,26 +412,26 @@ const HeatMapComponent = React.memo(({ data, isDark }) => {
         </div>
         
         {/* Main heat map grid */}
-        <div className="flex items-start">
+        <div className="flex items-start w-full">
           {/* Weekday labels */}
-          <div className="flex flex-col mr-2">
-            <div className="text-xs text-gray-500 w-8 h-3 flex items-center justify-end mb-1">Mon</div>
-            <div className="text-xs text-gray-500 w-8 h-3 flex items-center justify-end mb-1"></div>
-            <div className="text-xs text-gray-500 w-8 h-3 flex items-center justify-end mb-1">Wed</div>
-            <div className="text-xs text-gray-500 w-8 h-3 flex items-center justify-end mb-1"></div>
-            <div className="text-xs text-gray-500 w-8 h-3 flex items-center justify-end mb-1">Fri</div>
-            <div className="text-xs text-gray-500 w-8 h-3 flex items-center justify-end mb-1"></div>
-            <div className="text-xs text-gray-500 w-8 h-3 flex items-center justify-end mb-1">Sun</div>
+          <div className="flex flex-col mr-2 shrink-0 gap-1">
+            <div className="text-xs text-gray-500 w-8 h-3.5 flex items-center justify-end">Mon</div>
+            <div className="text-xs text-gray-500 w-8 h-3.5 flex items-center justify-end"></div>
+            <div className="text-xs text-gray-500 w-8 h-3.5 flex items-center justify-end">Wed</div>
+            <div className="text-xs text-gray-500 w-8 h-3.5 flex items-center justify-end"></div>
+            <div className="text-xs text-gray-500 w-8 h-3.5 flex items-center justify-end">Fri</div>
+            <div className="text-xs text-gray-500 w-8 h-3.5 flex items-center justify-end"></div>
+            <div className="text-xs text-gray-500 w-8 h-3.5 flex items-center justify-end">Sun</div>
           </div>
           
           {/* Calendar grid */}
-          <div className="flex">
+          <div className="flex flex-1 gap-1">
             {weeks.map((week, weekIndex) => (
-              <div key={weekIndex} className="flex flex-col mr-1">
+              <div key={weekIndex} className="flex flex-col flex-1 min-w-[10px] gap-1">
                 {week.map((day, dayIndex) => (
                   <div
                     key={dayIndex}
-                    className="w-3 h-3 rounded-sm cursor-pointer transition-all hover:scale-110 mb-1"
+                    className="w-full h-3.5 rounded-sm cursor-pointer transition-all hover:scale-105"
                     style={{
                       backgroundColor: getColor(day.data?.level || 0),
                     }}
@@ -448,6 +472,7 @@ const HeatMapComponent = React.memo(({ data, isDark }) => {
           )}
         </div>
       </div>
+      </div>
       
       {/* Info display */}
       <div className="mt-3">
@@ -461,11 +486,19 @@ const HeatMapComponent = React.memo(({ data, isDark }) => {
               {timePeriod === 'all' ? 'All time' : timePeriod.replace('months', ' months').replace('month', ' month').replace('year', ' year')}
             </span>
           </div>
-          {filteredData.length > 0 && (
+          {filteredData.length > 0 ? (
             <div className="text-gray-500 dark:text-gray-400">
               {filteredData[0].date.toLocaleDateString()} – {filteredData[filteredData.length-1].date.toLocaleDateString()}
             </div>
-          )}
+          ) : (data.length > 0 && timePeriod !== 'all') ? (
+            <button
+              type="button"
+              onClick={() => handlePeriodChange('all')}
+              className="text-xs font-medium text-jj-accent dark:text-teal-300 hover:underline"
+            >
+              No activity in range · View All Time
+            </button>
+          ) : null}
         </div>
       </div>
     </div>
@@ -1212,8 +1245,8 @@ const Progress = () => {
   }
 
   return (
-    <div className="space-y-7 sm:space-y-9 lg:space-y-10">
-      <div className="flex flex-col gap-4 sm:gap-5">
+    <div className="space-y-7 sm:space-y-9 lg:space-y-6">
+      <div className="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4 sm:gap-5">
           <div className="flex flex-wrap gap-1 p-1 rounded-jj-lg bg-jj-mist/75 dark:bg-white/[0.04] ring-1 ring-black/[0.04] dark:ring-white/[0.06]">
             {[
               { key: 'alltime', label: 'All time', shortLabel: 'All' },
@@ -1364,7 +1397,7 @@ const Progress = () => {
             <BookOpen className="w-4 h-4 text-purple-500" />
             <h3 className="text-xs font-bold text-jj-muted dark:text-stone-500 uppercase tracking-widest">Surah Al-Kahf</h3>
           </div>
-          <div className="grid grid-cols-2 md:grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
+          <div className="grid grid-cols-2 gap-3 sm:gap-4">
             <KPIStatCard
               label="Recited"
               value={`${stats.surahAlKahfStats.recited}/${stats.surahAlKahfStats.totalFridays}`}
@@ -1388,12 +1421,13 @@ const Progress = () => {
           </InsightCallout>
         )}
 
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-5 lg:gap-6 items-stretch">
         <ChartCard
           id="prayer-status-breakdown"
           eyebrow="Snapshot"
           title="Prayer Status Breakdown"
           description=""
-          minHeightClass="min-h-[320px]"
+          minHeightClass="min-h-[320px] lg:min-h-[280px]"
         >
           {statusBreakdownData && stats.totalPrayers > 0 ? (
             <div className="flex flex-col items-center relative w-full">
@@ -1411,7 +1445,7 @@ const Progress = () => {
                 <Zap className={`w-3.5 h-3.5 ${countUpEnabled ? 'fill-current' : ''}`} />
               </button>
 
-              <div className="h-[320px] w-full max-w-[420px] relative flex items-center justify-center" role="img" aria-label="Prayer status breakdown chart">
+              <div className="h-[320px] lg:h-[250px] w-full max-w-[420px] relative flex items-center justify-center" role="img" aria-label="Prayer status breakdown chart">
                 <Doughnut data={statusBreakdownData} options={statusBreakdownOptions} />
 
                 <div className="absolute inset-0 flex flex-col items-center justify-center pointer-events-none">
@@ -1431,8 +1465,8 @@ const Progress = () => {
                 </div>
               </div>
 
-              <div className="w-full mt-5">
-                <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 sm:gap-4 p-1">
+              <div className="w-full mt-5 lg:mt-4">
+                <div className="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-2 xl:grid-cols-4 gap-3 sm:gap-4 lg:gap-2.5 p-1">
                   {(() => {
                     // Same custom colors as prayer-wise performance chart
                     const customColors = isDark ? {
@@ -1531,7 +1565,9 @@ const Progress = () => {
             />
           )}
         </ChartCard>
+        </div>
 
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-5 lg:gap-6 items-stretch">
         <ChartCard
           id="activity-heat-map"
           eyebrow="Consistency"
@@ -1682,6 +1718,7 @@ const Progress = () => {
             />
           )}
         </ChartCard>
+        </div>
       </>
     </div>
   );

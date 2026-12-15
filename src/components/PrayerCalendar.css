@@ -106,6 +106,16 @@
 
 }
 
+@media (min-width: 1024px) {
+
+  .react-calendar__tile {
+
+    height: 3.35rem;
+
+  }
+
+}
+
 
 
 @media (hover: hover) {

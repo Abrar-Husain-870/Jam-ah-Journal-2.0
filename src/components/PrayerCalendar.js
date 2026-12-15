@@ -272,17 +272,18 @@ const PrayerCalendar = () => {
 
   return (
     <div className="w-full rounded-jj-xl bg-jj-surface dark:bg-jj-surface-dark-2 shadow-jj dark:shadow-jj-dark ring-1 ring-black/[0.045] dark:ring-white/[0.07] overflow-hidden">
-      <div className="px-4 sm:px-8 pt-6 sm:pt-9 pb-5 sm:pb-6 border-b border-black/[0.05] dark:border-white/[0.06]">
+      <div className="px-4 sm:px-8 lg:px-6 pt-6 sm:pt-9 lg:pt-4 pb-5 sm:pb-6 lg:pb-4 border-b border-black/[0.05] dark:border-white/[0.06]">
         <p className="jj-eyebrow text-center">Daily journal</p>
-        <h2 className="text-[1.3125rem] sm:text-2xl font-semibold tracking-[-0.022em] text-jj-ink dark:text-stone-50 text-center mt-2.5 text-balance leading-[1.2]">
+        <h2 className="text-[1.3125rem] sm:text-2xl lg:text-xl font-semibold tracking-[-0.022em] text-jj-ink dark:text-stone-50 text-center mt-2.5 lg:mt-1 text-balance leading-[1.2]">
           Mark today with honesty
         </h2>
-        <p className="text-center text-sm text-jj-muted dark:text-stone-400 mt-3 max-w-md mx-auto leading-relaxed text-pretty">
-          Tap a day—the ring shows completion at a glance; details stay below.
+        <p className="text-center text-sm lg:text-xs text-jj-muted dark:text-stone-400 mt-3 lg:mt-1.5 max-w-md mx-auto leading-relaxed text-pretty">
+          Tap a day—the ring shows completion at a glance; details stay <span className="lg:hidden">below</span><span className="hidden lg:inline">on the left</span>.
         </p>
       </div>
 
-      <div className="p-3.5 sm:p-7 bg-gradient-to-b from-jj-mist/25 via-jj-surface-2/20 to-jj-surface/30 dark:from-white/[0.02] dark:via-black/[0.12] dark:to-jj-surface-dark/40">
+      <div className="lg:grid lg:grid-cols-12">
+        <div className="lg:col-span-7 lg:order-2 p-3.5 sm:p-7 lg:p-5 bg-gradient-to-b from-jj-mist/25 via-jj-surface-2/20 to-jj-surface/30 dark:from-white/[0.02] dark:via-black/[0.12] dark:to-jj-surface-dark/40 lg:flex lg:flex-col lg:justify-center">
         <Calendar
           onChange={setSelectedDate}
           onClickDay={(date) => {
@@ -322,8 +323,9 @@ const PrayerCalendar = () => {
         />
       </div>
 
-      <div className="border-t border-black/[0.05] dark:border-white/[0.06] bg-jj-mist/40 dark:bg-jj-canvas-dark/95 p-4 sm:p-8">
-        <h3 className="font-semibold text-jj-ink dark:text-stone-100 mb-4 sm:mb-5 text-[0.9375rem] sm:text-base tracking-tight">
+      <div className="lg:col-span-5 lg:order-1 border-t lg:border-t-0 lg:border-r border-black/[0.05] dark:border-white/[0.06] bg-jj-mist/40 dark:bg-jj-canvas-dark/95 p-4 sm:p-8 lg:p-5 lg:flex lg:flex-col lg:justify-between">
+        <div>
+        <h3 className="font-semibold text-jj-ink dark:text-stone-100 mb-4 sm:mb-5 lg:mb-2 text-[0.9375rem] sm:text-base tracking-tight">
           {selectedDate.toLocaleDateString('en-US', { 
             weekday: 'long', 
             year: 'numeric', 
@@ -331,7 +333,7 @@ const PrayerCalendar = () => {
             day: 'numeric' 
           })}
         </h3>
-        <div className="-mt-2 mb-4 sm:mb-5 h-5 flex items-center justify-end">
+        <div className="-mt-2 mb-4 sm:mb-5 lg:mb-2 h-5 flex items-center justify-end">
           {isSaving && (
             <span role="status" aria-live="polite" className="text-jj-muted dark:text-stone-400">
               <Loader2 className="w-4 h-4 animate-spin" />
@@ -339,12 +341,12 @@ const PrayerCalendar = () => {
           )}
         </div>
         
-        <div className="space-y-2.5 sm:space-y-3">
+        <div className="space-y-2.5 sm:space-y-3 lg:space-y-2">
           {Object.values(PRAYER_TYPES).map(prayer => {
             const status = selectedDayData ? selectedDayData[prayer] : undefined;
             
             return (
-              <div key={prayer} className="flex items-center justify-between gap-2 sm:gap-3 p-3 sm:p-4 rounded-jj-xl bg-jj-surface dark:bg-jj-elevated-dark ring-1 ring-black/[0.05] dark:ring-white/[0.07] shadow-[0_1px_2px_rgba(28,25,23,0.04)] dark:shadow-none transition-[box-shadow,ring-color] duration-jj hover:ring-black/[0.07] dark:hover:ring-white/[0.1]">
+              <div key={prayer} className="flex items-center justify-between gap-2 sm:gap-3 p-3 sm:p-4 lg:py-2 lg:px-3.5 rounded-jj-xl bg-jj-surface dark:bg-jj-elevated-dark ring-1 ring-black/[0.05] dark:ring-white/[0.07] shadow-[0_1px_2px_rgba(28,25,23,0.04)] dark:shadow-none transition-[box-shadow,ring-color] duration-jj hover:ring-black/[0.07] dark:hover:ring-white/[0.1]">
                 <div className="flex items-center gap-3 min-w-0">
                   {status ? (
                     <div
@@ -374,7 +376,7 @@ const PrayerCalendar = () => {
                     value={status || ""}
                     onChange={(e) => handlePrayerStatusChange(prayer, e.target.value)}
                     disabled={!online}
-                    className={`text-sm rounded-jj min-h-11 px-3 py-2 min-w-[8.5rem] sm:min-w-[9.5rem] focus:outline-none focus-visible:ring-2 focus-visible:ring-jj-accent focus-visible:ring-offset-2 focus-visible:ring-offset-jj-surface dark:focus-visible:ring-offset-jj-elevated-dark bg-jj-surface dark:bg-jj-surface-dark-2 text-jj-ink dark:text-stone-100 font-medium ${
+                    className={`text-sm rounded-jj min-h-11 lg:min-h-9 px-3 py-2 lg:py-1.5 min-w-[8.5rem] sm:min-w-[9.5rem] focus:outline-none focus-visible:ring-2 focus-visible:ring-jj-accent focus-visible:ring-offset-2 focus-visible:ring-offset-jj-surface dark:focus-visible:ring-offset-jj-elevated-dark bg-jj-surface dark:bg-jj-surface-dark-2 text-jj-ink dark:text-stone-100 font-medium ${
                       !online
                         ? 'border border-stone-200 dark:border-white/10 opacity-55 cursor-not-allowed'
                         : 'border border-jj-border dark:border-white/12'
@@ -399,7 +401,7 @@ const PrayerCalendar = () => {
           })}
           
           {isFriday(selectedDate) && (
-            <div className="flex items-center justify-between gap-2 sm:gap-3 p-3 sm:p-4 rounded-jj-xl ring-1 ring-violet-200/45 dark:ring-violet-500/20 bg-jj-surface dark:bg-jj-elevated-dark shadow-[0_1px_2px_rgba(28,25,23,0.04)] dark:shadow-none">
+            <div className="flex items-center justify-between gap-2 sm:gap-3 p-3 sm:p-4 lg:py-2 lg:px-3.5 rounded-jj-xl ring-1 ring-violet-200/45 dark:ring-violet-500/20 bg-jj-surface dark:bg-jj-elevated-dark shadow-[0_1px_2px_rgba(28,25,23,0.04)] dark:shadow-none">
               <div className="flex items-center gap-3">
                 {selectedDayData && selectedDayData[SURAH_ALKAHF] ? (
                   <div 
@@ -437,7 +439,7 @@ const PrayerCalendar = () => {
                     value={(selectedDayData && selectedDayData[SURAH_ALKAHF]) || ""}
                     onChange={(e) => handlePrayerStatusChange(SURAH_ALKAHF, e.target.value)}
                     disabled={!online}
-                    className={`text-sm rounded-jj min-h-11 pl-3 pr-10 py-2 min-w-[8.5rem] sm:min-w-[9.5rem] focus:outline-none focus-visible:ring-2 bg-jj-surface dark:bg-jj-surface-dark-2 text-jj-ink dark:text-stone-100 font-medium appearance-none cursor-pointer ${
+                    className={`text-sm rounded-jj min-h-11 lg:min-h-9 pl-3 pr-10 py-2 lg:py-1.5 min-w-[8.5rem] sm:min-w-[9.5rem] focus:outline-none focus-visible:ring-2 bg-jj-surface dark:bg-jj-surface-dark-2 text-jj-ink dark:text-stone-100 font-medium appearance-none cursor-pointer ${
                       !online
                         ? 'border border-stone-200 dark:border-white/10 opacity-55 cursor-not-allowed'
                         : 'border border-violet-300/55 dark:border-violet-500/25 focus-visible:ring-violet-500/70 focus-visible:ring-offset-2 focus-visible:ring-offset-jj-surface dark:focus-visible:ring-offset-jj-elevated-dark'
@@ -460,7 +462,9 @@ const PrayerCalendar = () => {
           )}
         </div>
 
-        <div className="mt-5 sm:mt-6 p-4 sm:p-5 rounded-jj-xl bg-jj-surface dark:bg-jj-elevated-dark ring-1 ring-black/[0.05] dark:ring-white/[0.08]">
+        </div>
+
+        <div className="mt-5 sm:mt-6 lg:mt-4 p-4 sm:p-5 lg:p-3.5 rounded-jj-xl bg-jj-surface dark:bg-jj-elevated-dark ring-1 ring-black/[0.05] dark:ring-white/[0.08]">
           <div className="flex justify-between items-center gap-3">
             <span className="text-sm font-semibold text-jj-ink dark:text-stone-200">Daily score</span>
             <span className="text-base font-semibold tabular-nums tracking-tight text-jj-accent dark:text-teal-300">
@@ -478,6 +482,7 @@ const PrayerCalendar = () => {
             </div>
           )}
         </div>
+      </div>
       </div>
     </div>
   );

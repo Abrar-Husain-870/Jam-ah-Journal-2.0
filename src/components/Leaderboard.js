@@ -1669,7 +1669,7 @@ const Leaderboard = () => {
   }
 
   return (
-    <div className="space-y-5 sm:space-y-7">
+    <div className="space-y-5 sm:space-y-7 lg:space-y-5">
       {/* Notification */}
       {notification && (
         <div
@@ -1693,7 +1693,7 @@ const Leaderboard = () => {
         </div>
       )}
       
-      <div className="rounded-jj-xl bg-jj-surface dark:bg-jj-surface-dark-2 ring-1 ring-black/[0.045] dark:ring-white/[0.08] shadow-jj dark:shadow-jj-dark p-5 sm:p-8">
+      <div className="rounded-jj-xl bg-jj-surface dark:bg-jj-surface-dark-2 ring-1 ring-black/[0.045] dark:ring-white/[0.08] shadow-jj dark:shadow-jj-dark p-5 sm:p-8 lg:p-6">
         <div className="flex items-start gap-3 sm:gap-4">
           <div className="h-11 w-11 sm:h-12 sm:w-12 rounded-jj-lg bg-teal-50 dark:bg-teal-950/35 flex items-center justify-center ring-1 ring-teal-900/10 dark:ring-teal-700/25 shrink-0">
             <Trophy className="w-5 h-5 sm:w-[1.35rem] sm:h-[1.35rem] text-jj-accent dark:text-teal-300" strokeWidth={1.75} />
@@ -1710,15 +1710,15 @@ const Leaderboard = () => {
         </div>
       </div>
 
-      <div className="rounded-jj-xl bg-jj-surface dark:bg-jj-surface-dark-2 ring-1 ring-black/[0.045] dark:ring-white/[0.08] shadow-jj-card dark:shadow-jj-card-dark p-4 sm:p-6">
-        <div className="flex flex-col gap-4 items-start justify-between">
+      <div className="rounded-jj-xl bg-jj-surface dark:bg-jj-surface-dark-2 ring-1 ring-black/[0.045] dark:ring-white/[0.08] shadow-jj-card dark:shadow-jj-card-dark p-4 sm:p-6 lg:p-5">
+        <div className="flex flex-col lg:flex-row gap-4 items-start lg:items-center justify-between">
           {!online && (
             <div className="w-full rounded-jj-lg text-xs sm:text-sm px-3.5 py-2.5 bg-amber-50/90 dark:bg-amber-950/35 border border-amber-200/70 dark:border-amber-900/40 text-amber-950 dark:text-amber-100/95 ring-1 ring-amber-900/5 dark:ring-amber-500/10">
               Showing last fetched results. You&apos;re offline—numbers may update when you reconnect.
             </div>
           )}
           {/* Tab Selection */}
-          <div className="flex flex-wrap gap-1 p-1 w-full rounded-jj-lg bg-jj-mist/70 dark:bg-white/[0.04] ring-1 ring-black/[0.04] dark:ring-white/[0.06]">
+          <div className="flex flex-wrap gap-1 p-1 w-full lg:w-auto rounded-jj-lg bg-jj-mist/70 dark:bg-white/[0.04] ring-1 ring-black/[0.04] dark:ring-white/[0.06]">
             <button
               type="button"
               onClick={() => setActiveTab('global')}
@@ -1766,7 +1766,7 @@ const Leaderboard = () => {
           </div>
 
           {/* Filters Row */}
-          <div className="flex flex-col sm:flex-row gap-3 sm:gap-5 items-stretch sm:items-center w-full">
+          <div className="flex flex-col sm:flex-row gap-3 sm:gap-5 items-stretch sm:items-center w-full lg:w-auto">
             {/* Time Period Filter */}
             <div className="flex items-center gap-2 min-w-0 flex-1 sm:flex-none">
               <Calendar className="w-4 h-4 text-jj-muted dark:text-stone-500 shrink-0" strokeWidth={1.75} />
@@ -2022,9 +2022,9 @@ const Leaderboard = () => {
               )
             ) : activeTab === 'friends' ? (
               friendsData.length > 0 ? (
-                <div className="space-y-6">
+                <div className="space-y-6 lg:space-y-0 lg:grid lg:grid-cols-12 lg:gap-6 lg:items-start">
                   {/* Friends List */}
-                  <div className="space-y-3">
+                  <div className="space-y-3 lg:col-span-7">
                     {friendsData.map((friend, index) => (
                       <div
                         key={friend.id}
@@ -2162,7 +2162,9 @@ const Leaderboard = () => {
                   </div>
                   
                   {/* Friends Metrics Bar Graph */}
-                  <FriendsMetricBarGraph friends={friendsData} currentUser={currentUserStats} />
+                  <div className="lg:col-span-5">
+                    <FriendsMetricBarGraph friends={friendsData} currentUser={currentUserStats} />
+                  </div>
                 </div>
               ) : (
                 <div className="text-center py-8 text-gray-500">
@@ -2173,7 +2175,7 @@ const Leaderboard = () => {
               )
             ) : (
               // Friend Requests Tab
-              <div className="space-y-6">
+              <div className="space-y-6 lg:space-y-0 lg:grid lg:grid-cols-2 lg:gap-6 lg:items-start">
                 {/* Received Requests */}
                 <div>
                   <h3 className="text-lg font-semibold text-gray-800 mb-4 flex items-center gap-2">

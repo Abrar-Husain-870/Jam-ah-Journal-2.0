@@ -324,15 +324,15 @@ const [userToDelete, setUserToDelete] = useState(null);
   }
 
   return (
-    <div className="max-w-2xl mx-auto space-y-5 sm:space-y-7">
+    <div className="max-w-2xl lg:max-w-none mx-auto space-y-5 sm:space-y-7 lg:space-y-6">
       {!online && (
         <div className="rounded-2xl border border-amber-200/80 dark:border-amber-900/50 bg-amber-50/90 dark:bg-amber-950/35 text-amber-950 dark:text-amber-100 text-sm px-4 py-3 flex items-center gap-2">
           <Lock className="w-4 h-4 shrink-0" strokeWidth={1.75} /> Offline: view-only until you reconnect.
         </div>
       )}
-      <div className="rounded-jj-xl bg-jj-surface dark:bg-jj-surface-dark-2 ring-1 ring-black/[0.045] dark:ring-white/[0.08] shadow-jj dark:shadow-jj-dark p-6 sm:p-8">
+      <div className="rounded-jj-xl bg-jj-surface dark:bg-jj-surface-dark-2 ring-1 ring-black/[0.045] dark:ring-white/[0.08] shadow-jj dark:shadow-jj-dark p-6 sm:p-8 lg:p-6">
         <p className="jj-eyebrow">Account</p>
-        <h1 className="text-2xl sm:text-3xl font-semibold tracking-[-0.02em] text-jj-ink dark:text-stone-50 mt-1.5">
+        <h1 className="text-2xl sm:text-3xl lg:text-2xl font-semibold tracking-[-0.02em] text-jj-ink dark:text-stone-50 mt-1.5">
           Settings
         </h1>
         <p className="text-sm text-jj-muted dark:text-stone-400 mt-2.5 leading-relaxed max-w-prose text-pretty">
@@ -340,7 +340,8 @@ const [userToDelete, setUserToDelete] = useState(null);
         </p>
       </div>
 
-      <div className="rounded-jj-xl bg-jj-surface dark:bg-jj-surface-dark-2 ring-1 ring-black/[0.045] dark:ring-white/[0.08] shadow-jj-card dark:shadow-jj-card-dark p-6 sm:p-8">
+      <div className="space-y-5 sm:space-y-7 lg:space-y-0 lg:grid lg:grid-cols-12 lg:gap-6 lg:items-start">
+      <div className="lg:col-span-7 rounded-jj-xl bg-jj-surface dark:bg-jj-surface-dark-2 ring-1 ring-black/[0.045] dark:ring-white/[0.08] shadow-jj-card dark:shadow-jj-card-dark p-6 sm:p-8 lg:p-6">
         <h2 className="text-lg sm:text-xl font-semibold text-jj-ink dark:text-stone-100 mb-5 flex items-center gap-2.5">
           <User className="w-5 h-5 text-jj-accent dark:text-teal-300 shrink-0" strokeWidth={1.75} />
           Profile
@@ -632,9 +633,10 @@ const [userToDelete, setUserToDelete] = useState(null);
       </div>
 
 
+      <div className="lg:col-span-5 space-y-5 sm:space-y-7 lg:space-y-6">
       <RefreshAppButton />
 
-      <div className="rounded-jj-xl bg-jj-surface dark:bg-jj-surface-dark-2 ring-1 ring-black/[0.045] dark:ring-white/[0.08] shadow-jj-card dark:shadow-jj-card-dark p-6 sm:p-8">
+      <div className="rounded-jj-xl bg-jj-surface dark:bg-jj-surface-dark-2 ring-1 ring-black/[0.045] dark:ring-white/[0.08] shadow-jj-card dark:shadow-jj-card-dark p-6 sm:p-8 lg:p-6">
         <h2 className="text-lg sm:text-xl font-semibold text-jj-ink dark:text-stone-100 mb-4 flex items-center gap-2.5">
           <Database className="w-5 h-5 text-jj-accent dark:text-teal-300 shrink-0" strokeWidth={1.75} />
           Data management
@@ -672,7 +674,7 @@ const [userToDelete, setUserToDelete] = useState(null);
         </div>
       </div>
 
-      <div className="rounded-jj-xl bg-jj-surface dark:bg-jj-surface-dark-2 ring-1 ring-black/[0.045] dark:ring-white/[0.08] shadow-jj-card dark:shadow-jj-card-dark p-6 sm:p-8">
+      <div className="rounded-jj-xl bg-jj-surface dark:bg-jj-surface-dark-2 ring-1 ring-black/[0.045] dark:ring-white/[0.08] shadow-jj-card dark:shadow-jj-card-dark p-6 sm:p-8 lg:p-6">
         <h2 className="text-lg sm:text-xl font-semibold text-jj-ink dark:text-stone-100 mb-4 flex items-center gap-2.5">
           <AlertTriangle className="w-5 h-5 text-amber-700 dark:text-amber-400 shrink-0" strokeWidth={1.75} />
           Account actions
@@ -691,6 +693,8 @@ const [userToDelete, setUserToDelete] = useState(null);
             Delete Account
           </button>
         </div>
+      </div>
+      </div>
       </div>
 
       {/* Clear Data Modal */}

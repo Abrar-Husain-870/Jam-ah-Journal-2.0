@@ -50,9 +50,9 @@ export function AppShell({
   return (
     <div className="min-h-screen bg-jj-canvas text-jj-ink dark:bg-jj-canvas-dark dark:text-stone-200 font-sans antialiased pb-[calc(4.85rem+env(safe-area-inset-bottom,0px))] sm:pb-0 selection:bg-teal-200/45 dark:selection:bg-teal-900/45">
       <header className="fixed top-0 inset-x-0 z-40 bg-jj-surface/88 dark:bg-jj-surface-dark/90 backdrop-blur-xl backdrop-saturate-150 border-b border-black/[0.04] dark:border-white/[0.06] shadow-[0_1px_0_rgba(28,25,23,0.04)] dark:shadow-[0_1px_0_rgba(255,255,255,0.04)]">
-        <div className="max-w-2xl lg:max-w-6xl xl:max-w-7xl mx-auto px-4 sm:px-8 pt-3.5 pb-3 sm:pt-5 sm:pb-4">
+        <div className="max-w-2xl lg:max-w-6xl xl:max-w-7xl mx-auto px-4 sm:px-8 pt-3.5 pb-3 sm:pt-5 sm:pb-4 lg:py-2.5">
           <div className="flex items-center justify-between gap-3">
-            <div className="flex items-center gap-3 min-w-0">
+            <div className="flex items-center gap-3 min-w-0 shrink-0">
               <div
                 className="w-10 h-10 sm:w-11 sm:h-11 rounded-jj overflow-hidden ring-1 ring-black/[0.06] dark:ring-white/[0.08] shadow-[0_2px_8px_-2px_rgba(28,25,23,0.12)] dark:shadow-[0_2px_12px_-2px_rgba(0,0,0,0.4)] shrink-0"
                 aria-hidden
@@ -71,6 +71,30 @@ export function AppShell({
                 </h1>
               </div>
             </div>
+
+            <nav
+              className="hidden lg:flex flex-1 max-w-xl mx-4 gap-1 p-1 rounded-jj-lg bg-jj-mist/70 dark:bg-white/[0.04] ring-1 ring-black/[0.04] dark:ring-white/[0.06]"
+              aria-label="Main"
+            >
+              {NAV.map(({ id, label, icon: Icon }) => {
+                const active = currentPage === id;
+                return (
+                  <button
+                    key={id}
+                    type="button"
+                    onClick={() => setCurrentPage(id)}
+                    aria-current={active ? 'page' : undefined}
+                    className={`jj-interactive-press flex-1 flex items-center justify-center gap-1.5 px-2.5 py-2 rounded-jj text-[0.8125rem] font-semibold tracking-tight transition-all duration-jj ease-jj-out focus:outline-none focus-visible:ring-2 focus-visible:ring-jj-accent focus-visible:ring-offset-2 focus-visible:ring-offset-jj-surface dark:focus-visible:ring-offset-jj-surface-dark ${active
+                      ? 'bg-jj-surface dark:bg-jj-elevated-dark text-jj-ink dark:text-stone-100 shadow-jj-card dark:shadow-none ring-1 ring-black/[0.06] dark:ring-white/[0.1]'
+                      : 'text-jj-muted dark:text-stone-500 hover:text-jj-ink dark:hover:text-stone-200'
+                      }`}
+                  >
+                    <Icon className="w-4 h-4 opacity-90" strokeWidth={1.85} />
+                    <span>{label}</span>
+                  </button>
+                );
+              })}
+            </nav>
 
             <div className="flex items-center gap-1 sm:gap-1.5 shrink-0">
               <button
@@ -104,7 +128,7 @@ export function AppShell({
           </div>
 
           <nav
-            className="hidden sm:flex mt-5 gap-1 p-1 rounded-jj-lg bg-jj-mist/70 dark:bg-white/[0.04] ring-1 ring-black/[0.04] dark:ring-white/[0.06]"
+            className="hidden sm:flex lg:hidden mt-5 gap-1 p-1 rounded-jj-lg bg-jj-mist/70 dark:bg-white/[0.04] ring-1 ring-black/[0.04] dark:ring-white/[0.06]"
             aria-label="Main"
           >
             {NAV.map(({ id, label, icon: Icon }) => {
@@ -130,7 +154,7 @@ export function AppShell({
       </header>
 
       {/* Spacer to prevent content from jumping under the fixed header */}
-      <div className="h-[73px] sm:h-[158px]" aria-hidden="true" />
+      <div className="h-[73px] sm:h-[158px] lg:h-[68px]" aria-hidden="true" />
 
       {!online && (
         <div className="max-w-2xl lg:max-w-6xl xl:max-w-7xl mx-auto px-4 sm:px-8 pt-4 sm:pt-5">
@@ -146,7 +170,7 @@ export function AppShell({
       <main
         id="jj-main"
         tabIndex={-1}
-        className="max-w-2xl lg:max-w-6xl xl:max-w-7xl mx-auto px-4 sm:px-8 py-5 sm:py-10 lg:py-12 outline-none focus-visible:ring-2 focus-visible:ring-jj-accent/40 focus-visible:ring-offset-4 focus-visible:ring-offset-jj-canvas dark:focus-visible:ring-offset-jj-canvas-dark rounded-sm"
+        className="max-w-2xl lg:max-w-6xl xl:max-w-7xl mx-auto px-4 sm:px-8 py-5 sm:py-10 lg:py-5 outline-none focus-visible:ring-2 focus-visible:ring-jj-accent/40 focus-visible:ring-offset-4 focus-visible:ring-offset-jj-canvas dark:focus-visible:ring-offset-jj-canvas-dark rounded-sm"
       >
         {children}
       </main>
